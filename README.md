@@ -28,8 +28,8 @@ Customers browse products, add items to their cart, and check out by sending a p
 ### 1. Clone the repository
 
 ```bash
-git clone PLACEHOLDER_GITHUB_REPO_URL
-cd "Ren's World"
+git clone git@github.com:Rosieeee344/Rens_world.git
+cd "Rens_world"
 ```
 
 ### 2. Install dependencies
