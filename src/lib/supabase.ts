@@ -5,10 +5,16 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseAnonKey) {
-  throw new Error(
-    'Missing Supabase environment variables. ' +
-    'Copy .env.example to .env and fill in your Supabase project credentials.'
+  console.warn(
+    '[Ren\'s World] Missing Supabase environment variables.\n' +
+    'Copy .env.example to .env and fill in your credentials.\n' +
+    'Product loading will not work until this is configured.'
   )
 }
 
-export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey)
+// Use empty strings as fallback so the client can be constructed without
+// throwing — the app will render but Supabase queries will fail gracefully.
+export const supabase = createClient<Database>(
+  supabaseUrl ?? '',
+  supabaseAnonKey ?? ''
+)
