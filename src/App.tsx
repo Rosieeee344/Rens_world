@@ -13,13 +13,7 @@ function StoreFront() {
 
   const handleAddToCart = (product: Product, selectedSize?: string) => {
     addItem(product, selectedSize)
-    setCartOpen(true)
-  }
-
-  // WhatsApp checkout is handled inside CartDrawer via the onCheckout prop
-  // The CheckoutButton logic is added in the next stage
-  const handleCheckout = () => {
-    // Will be wired to WhatsApp redirect in the next stage
+    setCartOpen(true) // open cart drawer whenever an item is added
   }
 
   return (
@@ -34,11 +28,7 @@ function StoreFront() {
         &copy; {new Date().getFullYear()} PLACEHOLDER_BUSINESS_NAME. All rights reserved.
       </footer>
 
-      <CartDrawer
-        open={cartOpen}
-        onClose={() => setCartOpen(false)}
-        onCheckout={handleCheckout}
-      />
+      <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
     </div>
   )
 }
