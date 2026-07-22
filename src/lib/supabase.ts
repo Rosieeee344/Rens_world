@@ -1,20 +1,29 @@
 import { createClient } from '@supabase/supabase-js'
 import type { Database } from './database.types'
 
-const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
-const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY
+const supabaseUrl = import.meta.env.VITE_SUPABASE_URL as string | undefined
+const supabaseAnonKey = import.meta.env.VITE_SUPABASE_ANON_KEY as string | undefined
 
-if (!supabaseUrl || !supabaseAnonKey) {
+const configured = Boolean(
+  supabaseUrl &&
+  supabaseAnonKey &&
+  supabaseUrl !== 'PLACEHOLDER_SUPABASE_URL' &&
+  supabaseAnonKey !== 'PLACEHOLDER_SUPABASE_ANON_KEY'
+)
+
+if (!configured) {
   console.warn(
-    '[Ren\'s World] Missing Supabase environment variables.\n' +
+    "[Ren's World] Supabase credentials not configured.\n" +
     'Copy .env.example to .env and fill in your credentials.\n' +
-    'Product loading will not work until this is configured.'
+    'Products will not load until VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set.'
   )
 }
 
-// Use empty strings as fallback so the client can be constructed without
-// throwing — the app will render but Supabase queries will fail gracefully.
+// Use a valid-looking placeholder URL so createClient doesn't throw on construction.
+// Queries will simply fail (and be caught) until real credentials are provided.
 export const supabase = createClient<Database>(
-  supabaseUrl ?? '',
-  supabaseAnonKey ?? ''
+  configured ? supabaseUrl! : 'https://placeholder.supabase.co',
+  configured ? supabaseAnonKey! : 'placeholder-key'
 )
+
+export { configured as supabaseConfigured }

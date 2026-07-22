@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { supabase } from '../lib/supabase'
+import { supabase, supabaseConfigured } from '../lib/supabase'
 import type { Product } from '../lib/database.types'
 import { ProductCard } from './ProductCard'
 import { ProductModal } from './ProductModal'
@@ -18,6 +18,13 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
 
   useEffect(() => {
+    // Don't attempt a real fetch if Supabase isn't configured
+    if (!supabaseConfigured) {
+      setLoading(false)
+      setError('Supabase is not configured yet. Add your credentials to .env to load products.')
+      return
+    }
+
     async function fetchProducts() {
       setLoading(true)
       setError(null)
@@ -63,16 +70,10 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
         </div>
       )}
 
-      {/* Error state */}
+      {/* Error / not-configured state */}
       {!loading && error && (
         <div className="text-center py-16">
-          <p className="text-red-500 font-medium">{error}</p>
-          <button
-            onClick={() => setActiveCategory(activeCategory)} // re-trigger effect
-            className="mt-4 text-sm text-gray-500 underline hover:text-rose-600"
-          >
-            Try again
-          </button>
+          <p className="text-gray-400 font-medium max-w-sm mx-auto">{error}</p>
         </div>
       )}
 
