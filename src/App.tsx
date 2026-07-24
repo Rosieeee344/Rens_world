@@ -1,19 +1,27 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import './index.css'
 import { CartProvider, useCart } from './context/CartContext'
+import { ToastProvider, useToast } from './context/ToastContext'
 import { Navbar } from './components/Navbar'
+import { HeroBanner } from './components/HeroBanner'
 import { ProductGrid } from './components/ProductGrid'
 import { CartDrawer } from './components/CartDrawer'
 import type { Product } from './lib/database.types'
 
-// Inner component so it can access the CartContext
 function StoreFront() {
   const [cartOpen, setCartOpen] = useState(false)
   const { itemCount, addItem } = useCart()
+  const { showToast } = useToast()
+  const catalogRef = useRef<HTMLDivElement>(null)
 
   const handleAddToCart = (product: Product, selectedSize?: string) => {
     addItem(product, selectedSize)
-    setCartOpen(true) // open cart drawer whenever an item is added
+    const sizeLabel = selectedSize ? ` (${selectedSize})` : ''
+    showToast(`${product.name}${sizeLabel} added to cart`)
+  }
+
+  const scrollToCatalog = () => {
+    catalogRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
   return (
@@ -21,11 +29,15 @@ function StoreFront() {
       <Navbar cartCount={itemCount} onOpenCart={() => setCartOpen(true)} />
 
       <main>
-        <ProductGrid onAddToCart={handleAddToCart} />
+        <HeroBanner onShopNow={scrollToCatalog} />
+
+        <div ref={catalogRef} className="scroll-mt-16">
+          <ProductGrid onAddToCart={handleAddToCart} />
+        </div>
       </main>
 
       <footer className="mt-16 py-8 border-t border-gray-100 text-center text-sm text-gray-400">
-        &copy; {new Date().getFullYear()} PLACEHOLDER_BUSINESS_NAME. All rights reserved.
+        &copy; {new Date().getFullYear()} Ren&apos;s World. All rights reserved.
       </footer>
 
       <CartDrawer open={cartOpen} onClose={() => setCartOpen(false)} />
@@ -35,9 +47,11 @@ function StoreFront() {
 
 function App() {
   return (
-    <CartProvider>
-      <StoreFront />
-    </CartProvider>
+    <ToastProvider>
+      <CartProvider>
+        <StoreFront />
+      </CartProvider>
+    </ToastProvider>
   )
 }
 

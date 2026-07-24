@@ -8,11 +8,14 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
     <header className="sticky top-0 z-40 bg-white border-b border-gray-100 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo / Business name */}
-        <a href="/" className="flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg">
-          {/* Placeholder logo — replace PLACEHOLDER_LOGO_URL with real image */}
-          {/* <img src="PLACEHOLDER_LOGO_URL" alt="PLACEHOLDER_BUSINESS_NAME logo" className="h-9 w-auto" /> */}
+        <a
+          href="/"
+          className="flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg"
+        >
+          {/* Rose accent dot */}
+          <span className="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block" aria-hidden="true" />
           <span className="text-xl font-bold text-gray-900 tracking-tight">
-            PLACEHOLDER_BUSINESS_NAME
+            Ren&apos;s World
           </span>
         </a>
 
@@ -22,7 +25,6 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
           className="relative flex items-center gap-2 text-gray-700 hover:text-rose-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500 rounded-lg p-1"
           aria-label={`Open cart — ${cartCount} item${cartCount !== 1 ? 's' : ''}`}
         >
-          {/* Cart icon */}
           <svg
             xmlns="http://www.w3.org/2000/svg"
             className="w-7 h-7"
@@ -38,7 +40,6 @@ export function Navbar({ cartCount, onOpenCart }: NavbarProps) {
             />
           </svg>
 
-          {/* Badge */}
           {cartCount > 0 && (
             <span
               className="absolute -top-1 -right-1 bg-rose-600 text-white text-xs font-bold rounded-full min-w-[18px] h-[18px] flex items-center justify-center px-1"
