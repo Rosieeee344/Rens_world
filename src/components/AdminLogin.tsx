@@ -4,7 +4,7 @@ interface AdminLoginProps {
   onLogin: () => void
 }
 
-const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD ?? 'admin123'
+const ADMIN_PASSWORD = (import.meta.env.VITE_ADMIN_PASSWORD as string)?.trim() || 'admin123'
 
 export function AdminLogin({ onLogin }: AdminLoginProps) {
   const [password, setPassword] = useState('')
