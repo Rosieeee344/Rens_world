@@ -13,7 +13,7 @@ const configured = Boolean(
 
 if (!configured) {
   console.warn(
-    "[Ren's World] Supabase credentials not configured.\n" +
+    "[Rens Luxe] Supabase credentials not configured.\n" +
     'Copy .env.example to .env and fill in your credentials.\n' +
     'Products will not load until VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY are set.'
   )

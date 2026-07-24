@@ -1,5 +1,24 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --color-brand-50: #fdf2f7;
+  --color-brand-100: #fce4ec;
+  --color-brand-200: #f8bbd0;
+  --color-brand-300: #f48fb1;
+  --color-brand-400: #f06292;
+  --color-brand-500: #ec407a;
+  --color-brand-600: #d81b60;
+  --color-brand-700: #c2185b;
+  --color-brand-800: #ad1457;
+  --color-brand-900: #880e4f;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   *, *::before, *::after {
     box-sizing: border-box;
@@ -7,9 +26,20 @@
 
   body {
     margin: 0;
-    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+    font-family: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    background-color: #faf9f7;
+    color: #3d2c33;
+  }
+
+  .dark body {
+    background-color: #0f0f12;
+    color: #e5e3e8;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
   }
 
   #root {
@@ -18,12 +48,16 @@
 }
 
 @keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-8px); }
 }

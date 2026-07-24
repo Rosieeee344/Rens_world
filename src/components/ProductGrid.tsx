@@ -5,6 +5,7 @@ import { ProductCard } from './ProductCard'
 import { ProductModal } from './ProductModal'
 import { CategoryFilter } from './CategoryFilter'
 import type { FilterOption } from './CategoryFilter'
+import { PLACEHOLDER_PRODUCTS } from '../lib/placeholder-products'
 
 interface ProductGridProps {
   onAddToCart: (product: Product, selectedSize?: string) => void
@@ -16,18 +17,20 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
   const [error, setError] = useState<string | null>(null)
   const [activeCategory, setActiveCategory] = useState<FilterOption>('all')
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null)
+  const [useFallback, setUseFallback] = useState(false)
 
   useEffect(() => {
-    // Don't attempt a real fetch if Supabase isn't configured
     if (!supabaseConfigured) {
       setLoading(false)
-      setError('Supabase is not configured yet. Add your credentials to .env to load products.')
+      setUseFallback(true)
+      setProducts(PLACEHOLDER_PRODUCTS)
       return
     }
 
     async function fetchProducts() {
       setLoading(true)
       setError(null)
+      setUseFallback(false)
 
       const query = supabase
         .from('products')
@@ -41,10 +44,15 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
       const { data, error: fetchError } = await query
 
       if (fetchError) {
-        setError('Failed to load products. Please try again later.')
         console.error('Supabase error:', fetchError)
+        setUseFallback(true)
+        setError('Showing sample products. Connect Supabase to manage your own.')
+      } else if (!data || data.length === 0) {
+        setUseFallback(true)
+        setError('Showing sample products. Add your own via Supabase or the admin panel.')
       } else {
-        setProducts(data ?? [])
+        setProducts(data)
+        setUseFallback(false)
       }
       setLoading(false)
     }
@@ -52,42 +60,57 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
     fetchProducts()
   }, [activeCategory])
 
+  const displayProducts = useFallback
+    ? activeCategory === 'all'
+      ? PLACEHOLDER_PRODUCTS
+      : PLACEHOLDER_PRODUCTS.filter((p) => p.category === activeCategory)
+    : products
+
   return (
-    <section className="w-full max-w-7xl mx-auto px-4 py-6">
-      {/* Category tabs */}
+    <section className="w-full max-w-7xl mx-auto px-4 py-8">
+      <div className="text-center mb-8">
+        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white mb-2">
+          Our Collection
+        </h2>
+        <p className="text-gray-500 dark:text-gray-400 text-sm sm:text-base max-w-md mx-auto">
+          Curated pieces selected just for you
+        </p>
+      </div>
+
       <CategoryFilter active={activeCategory} onChange={setActiveCategory} />
 
-      {/* Loading state */}
       {loading && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mt-6">
           {Array.from({ length: 8 }).map((_, i) => (
             <div
               key={i}
-              className="bg-gray-100 rounded-2xl aspect-[3/4] animate-pulse"
+              className="bg-gray-100 dark:bg-gray-800 rounded-2xl aspect-[3/4] animate-pulse"
               aria-hidden="true"
             />
           ))}
         </div>
       )}
 
-      {/* Error / not-configured state */}
       {!loading && error && (
-        <div className="text-center py-16">
-          <p className="text-gray-400 font-medium max-w-sm mx-auto">{error}</p>
+        <div className="text-center py-4">
+          <p className="text-brand-500 dark:text-brand-400 text-xs font-medium italic">{error}</p>
         </div>
       )}
 
-      {/* Empty state */}
-      {!loading && !error && products.length === 0 && (
-        <div className="text-center py-16">
-          <p className="text-gray-400 text-lg">No products found in this category.</p>
+      {!loading && displayProducts.length === 0 && (
+        <div className="text-center py-24">
+          <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-brand-50 dark:bg-gray-800 flex items-center justify-center">
+            <svg xmlns="http://www.w3.org/2000/svg" className="w-8 h-8 text-brand-400 dark:text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" />
+            </svg>
+          </div>
+          <p className="text-gray-500 dark:text-gray-400 text-lg font-medium">No products found in this category.</p>
         </div>
       )}
 
-      {/* Product grid */}
-      {!loading && !error && products.length > 0 && (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-4">
-          {products.map((product) => (
+      {!loading && displayProducts.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-5 mt-6">
+          {displayProducts.map((product) => (
             <ProductCard
               key={product.id}
               product={product}
@@ -98,7 +121,6 @@ export function ProductGrid({ onAddToCart }: ProductGridProps) {
         </div>
       )}
 
-      {/* Product detail modal */}
       <ProductModal
         product={selectedProduct}
         onClose={() => setSelectedProduct(null)}

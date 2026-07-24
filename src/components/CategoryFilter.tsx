@@ -16,16 +16,16 @@ const TABS: { label: string; value: FilterOption }[] = [
 
 export function CategoryFilter({ active, onChange }: CategoryFilterProps) {
   return (
-    <div className="flex gap-2 flex-wrap justify-center py-4">
+    <div className="flex gap-2 flex-wrap justify-center py-2">
       {TABS.map(({ label, value }) => (
         <button
           key={value}
           onClick={() => onChange(value)}
           className={[
-            'px-5 py-2 rounded-full text-sm font-medium transition-colors border',
+            'px-5 py-2 rounded-full text-sm font-medium transition-all border-2',
             active === value
-              ? 'bg-rose-600 text-white border-rose-600'
-              : 'bg-white text-gray-700 border-gray-200 hover:border-rose-400 hover:text-rose-600',
+              ? 'bg-brand-600 text-white border-brand-600 shadow-md shadow-brand-200 dark:shadow-brand-900/50'
+              : 'bg-white dark:bg-gray-900 text-gray-600 dark:text-gray-400 border-brand-100 dark:border-gray-800 hover:border-brand-400 dark:hover:border-brand-500 hover:text-brand-600 dark:hover:text-brand-400 hover:shadow-sm',
           ].join(' ')}
         >
           {label}

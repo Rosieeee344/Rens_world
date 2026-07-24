@@ -52,7 +52,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             className={[
               'flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium text-white pointer-events-auto',
               'animate-[fadeSlideUp_0.25s_ease-out]',
-              toast.type === 'success' ? 'bg-gray-900' :
+              toast.type === 'success' ? 'bg-brand-600' :
               toast.type === 'error'   ? 'bg-red-600'  : 'bg-blue-600',
             ].join(' ')}
           >

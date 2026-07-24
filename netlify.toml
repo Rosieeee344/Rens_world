@@ -1,0 +1,10 @@
+[build]
+  command   = "npm run build"
+  publish   = "dist"
+
+# SPA fallback — send all routes to index.html so React Router (if added later)
+# and direct URL loads don't return 404s.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

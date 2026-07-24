@@ -35,7 +35,7 @@ interface CartContextValue {
 /** Unique key for a cart line: product id + optional size */
 const itemKey = (id: string, size?: string) => `${id}::${size ?? ''}`
 
-const STORAGE_KEY = 'rens-world-cart'
+const STORAGE_KEY = 'rens-luxe-cart'
 
 function loadFromStorage(): CartState {
   try {
